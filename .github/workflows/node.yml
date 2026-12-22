@@ -3,7 +3,6 @@ name: Node Pipeline
 on:
   push:
     branches: ["main"]
-  workflow_dispatch:
 
 jobs:
   node:
