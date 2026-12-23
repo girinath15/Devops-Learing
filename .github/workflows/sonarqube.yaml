@@ -1,0 +1,24 @@
+name: Sonarqube pipeline
+
+on:
+  pull_request: 
+    branches: ["main"]
+
+jobs:
+  sonar:
+    runs-on: ["wsl-ubuntu-nbg"]
+
+    steps:
+      - name: Clone the code
+        uses: actions/checkout@v7
+
+      - name: Sonarqube Analysis
+        uses: SonarSource/sonarqube-scan-action@v9.0.0
+        with:
+         args: >
+           -Dsonar.projectKey=NodeApp
+           -Dsonar.sources=.
+           -Dsonar.host.url=${{ vars.SONAR_HOST_URL }}
+           -Dsonar.token=${{ secrets.SONAR_TOKEN }}
+        
+      
