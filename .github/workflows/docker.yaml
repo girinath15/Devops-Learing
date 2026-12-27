@@ -20,7 +20,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           
       - name: Build Docker Image
-        run : docker build -f Dockerfile.distroles -t distroless .
+        run : docker build -f Dockerfile.distroless -t distroless .
 
       - name: Tag and Push Docker Image
         run: |
