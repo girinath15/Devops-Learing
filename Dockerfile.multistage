@@ -1,0 +1,16 @@
+FROM node:alpine3.23 AS build
+WORKDIR /app
+COPY  package*.json ./
+RUN  npm install
+
+FROM node:alpine3.23 
+WORKDIR /app
+COPY --from=build /app/node_modules ./node_modules
+COPY app.js ./
+COPY package.json ./
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup 
+RUN npm install
+USER appuser
+EXPOSE 8080
+ENTRYPOINT ["node"]
+CMD ["app.js"]
